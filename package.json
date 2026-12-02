@@ -10,7 +10,8 @@
   },
   "dependencies": {
     "@vercel/blob": "^2.3.1",
-    "three-slicer": "0.2.4"
+    "three-slicer": "0.2.4",
+    "fflate": "^0.8.2"
   },
   "devDependencies": {
     "vite": "^5.4.0"
