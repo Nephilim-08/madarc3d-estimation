@@ -20,7 +20,8 @@ export function buildSettings(catalog, { printer, process, filament }) {
   settings = { ...without(settings, catalog.processApi.keys), ...p }
   const f = catalog.filamentApi.settingsFor(filament)
   if (!f) throw new Error('Profil de filament indisponible.')
-  return { ...without(settings, catalog.filamentApi.keys), ...f }
+  // MadaRC3D standard: normal automatic supports are always enabled.
+  return { ...without(settings, catalog.filamentApi.keys), ...f, enable_support: true, support_type: 'normal(auto)' }
 }
 export async function prepareModel(file) {
   const objects = await loadModel(file.name, await file.arrayBuffer())
